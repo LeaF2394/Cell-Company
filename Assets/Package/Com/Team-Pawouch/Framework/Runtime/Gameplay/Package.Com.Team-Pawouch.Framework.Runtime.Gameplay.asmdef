@@ -1,0 +1,16 @@
+{
+  "name": "Package.Com.Team-Pawouch.Framework.Runtime.Gameplay",
+  "rootNamespace": "TPF.Gameplay",
+  "references": [
+    "Package.Com.Team-Pawouch.Framework.Runtime.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}
