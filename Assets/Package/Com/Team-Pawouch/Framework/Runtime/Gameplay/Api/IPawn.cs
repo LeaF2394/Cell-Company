@@ -5,7 +5,7 @@ using TPF.Core.Api;
 using TPF.Core.Mathematics;
 
 namespace TPF.Gameplay {
-	public interface IPawn : IIdentifier {
+	public interface IPawn : IClass {
 		Transform? Transform { get; }
 		Physics?   Physics   { get; }
 
