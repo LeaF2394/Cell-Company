@@ -3,7 +3,7 @@
 **Namespace** `TPF.Core`  
 **Assembly** `Package.Com.Team-Pawouch.Framework.Runtime.Core`  
 **Source** `Assets/Package/Com/Team-Pawouch/Framework/Runtime/Core/Singleton.cs`  
-**Kind** `public static class` (`Singleton`, `Singleton<TSingleton>`)
+**Kind** `public static class` (`Singleton<TSingleton>`)
 
 ## 0.1
 
@@ -133,3 +133,32 @@ Class.Dispose();
 - [`Class`](./Class.md)
 - [`IClass`](./Api/IClass.md)
 - [`TimeSnapshot`](./TimeSnapshot.md)
+
+---
+
+## 0.2
+
+`2026/12/04`
+
+Registry cleanup fix. The non-generic `Singleton` class is removed, and both disposal paths now unregister the instance from `Class<TSingleton>`.
+
+### Breaking changes
+
+- `TPF.Core.Singleton` (non-generic) no longer exists; its declaration is commented out in source. Its members were internal and empty, so no callable behavior is lost, but any reference to the type itself stops compiling.
+- The file now declares only `Singleton<TSingleton>`.
+
+### Behavior changes
+
+- `Dispose()` now calls `Class<TSingleton>.Deconstruct(ClassInstance.GUID)` instead of `ClassInstance.Deconstruct()`. The instance is deconstructed and removed from both registry dictionaries before `ClassInstance` is set to `null`.
+- `ReplaceClassInstance(...)` (both overloads) now unregisters the previous instance through `Class<TSingleton>.Deconstruct(oldGuid)` when an instance exists, instead of calling `Deconstruct()` directly.
+- Consequence: after `Dispose` or a replacement, `Class<TSingleton>.FindByClassGUID(oldGuid)` and `FindByClassSerial(oldSerial)` throw `KeyNotFoundException`; registry entries no longer accumulate across replacements.
+- Replacement history behavior is unchanged: entries are appended on every replacement and cleared by `Initialize`.
+
+### Unchanged
+
+- Public signatures of `Singleton<TSingleton>` are unchanged: `ClassInstance`, the three events, `Initialize`, `Simulate`, `Dispose`, `ReplaceConstructor` and both `ReplaceClassInstance` overloads.
+- Exceptions from `Class<TSingleton>.Construct` still propagate from `Initialize` and `ReplaceClassInstance`.
+
+### Correction to 0.1
+
+- The 0.1 remark stating that `Dispose` and `ReplaceClassInstance` leave registry entries behind described the behavior before this fix; it no longer applies.
