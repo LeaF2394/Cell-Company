@@ -52,7 +52,7 @@ namespace TPF.Core {
 		public void AttachRigidbody2D(Rigidbody2D rigidbody) {
 			if(_rigidbody != null) throw new InvalidOperationException($"Rigidbody is already attached to {GUID:B}.");
 
-			_rigidbody = rigidbody ?? throw new ArgumentNullException();
+			_rigidbody = rigidbody? rigidbody : throw new ArgumentNullException();
 		}
 
 		public void AddForce(Vector2D force) {
