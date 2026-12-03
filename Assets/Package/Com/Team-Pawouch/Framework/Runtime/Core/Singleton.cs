@@ -5,10 +5,10 @@ using System.Collections.Generic;
 using TPF.Core.Api;
 
 namespace TPF.Core {
-	public static class Singleton {
-		internal static void Initialize() { }
-		internal static void Dispose()    { }
-	}
+	// public static class Singleton {
+	// 	internal static void Initialize() { }
+	// 	internal static void Dispose()    { }
+	// }
 
 	public static class Singleton<TSingleton> where TSingleton : class, ISingleton {
 		public record SingletonReplaceContext(Guid Older, Guid Newer);
@@ -37,7 +37,7 @@ namespace TPF.Core {
 		public static void Dispose() {
 			if(ClassInstance == null) throw new InvalidOperationException($"[Singleton] Type of {typeof(TSingleton).FullName} had yet been initialized.");
 
-			ClassInstance.Deconstruct();
+			Class<TSingleton>.Deconstruct(ClassInstance.GUID);
 			ClassInstance = null;
 
 			SingletonDisposed?.Invoke();
@@ -50,8 +50,7 @@ namespace TPF.Core {
 
 			Guid? old_guid = ClassInstance?.GUID;
 
-			ClassInstance?.Deconstruct();
-			ClassInstance = null;
+			if(old_guid.HasValue) Class<TSingleton>.Deconstruct(old_guid.Value);
 			ClassInstance = Class<TSingleton>.Construct(args);
 
 			Guid new_guid = ClassInstance.GUID;
@@ -62,8 +61,7 @@ namespace TPF.Core {
 
 		public static void ReplaceClassInstance(params object[] args) {
 			Guid? old_guid = ClassInstance?.GUID;
-			ClassInstance?.Deconstruct();
-			ClassInstance = null;
+			if(old_guid.HasValue) Class<TSingleton>.Deconstruct(old_guid.Value);
 			ClassInstance = Class<TSingleton>.Construct(args);
 			Guid new_guid = ClassInstance.GUID;
 
