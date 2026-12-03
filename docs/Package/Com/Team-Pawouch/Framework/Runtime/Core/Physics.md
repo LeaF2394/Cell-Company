@@ -118,3 +118,17 @@ physics.Deconstruct();
 - [`IIdentifier`](./Api/IIdentifier.md)
 - [`Transform`](./Transform.md)
 - [`Vector2D`](./Mathematics/Vector2D.md)
+
+---
+
+## 0.2
+
+`2026/12/04`
+
+No public API change. The null guard in `AttachRigidbody2D` was rewritten from the null-coalescing throw to the conditional form; behavior and exception type are unchanged.
+
+### Changes
+
+- `AttachRigidbody2D` implementation detail only: `rigidbody ?? throw new ArgumentNullException()` became `rigidbody ? rigidbody : throw new ArgumentNullException()`.
+- A `null` argument still throws `ArgumentNullException`, and an already attached body still throws `InvalidOperationException`.
+- No member was added, removed or re-signatured; every signature and documented exception from 0.1 still applies.

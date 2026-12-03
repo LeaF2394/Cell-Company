@@ -89,3 +89,24 @@ Binds the runtime components. Expected to be called once during setup, before th
 - [`TimeSnapshot`](../../Core/TimeSnapshot.md)
 - [`Vector2D`](../../Core/Mathematics/Vector2D.md)
 - [`IIdentifier`](../../Core/Api/IIdentifier.md)
+
+---
+
+## 0.2
+
+`2026/12/04`
+
+Base contract changed from `IIdentifier` to `IClass`. `IPawn` now inherits the full framework-object lifecycle in addition to identity.
+
+### Changes
+
+- `IPawn` extends [`IClass`](../../Core/Api/IClass.md) instead of [`IIdentifier`](../../Core/Api/IIdentifier.md).
+- Implementations must now also provide `void Construct(params object[] args)` and `void Deconstruct()`; both arrive through `IClass` → `IConstructable`.
+- `GUID` and `Serial` are unchanged and still available; they now arrive transitively through `IClass` → `IIdentifier`.
+- Every other member keeps its signature: `Transform`, `Physics`, the five motion properties, `Tick`, `Accelerate`, `Decelerate` and `AttachGameObject`.
+
+### Impact
+
+- Source-breaking for existing implementers: a class that implemented `IPawn` under 0.1 no longer compiles until the two lifecycle methods are added.
+- `AttachGameObject` remains the binding step; `Construct` is expected to run before it, mirroring the `Class<TClass>.Construct` flow used by the registry.
+- A class implementing `IPawn` now also satisfies the `class, IClass` constraint of [`Class<TClass>`](../../Core/Class.md), although no pawn implementation exists in this repository.
