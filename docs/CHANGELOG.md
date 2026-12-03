@@ -68,3 +68,24 @@ API reference refreshed for commit `596e66b` (merge of PR #2, `feature/core`), w
 | Lines of C# covered | 490 |
 | Documents at 0.2 | 2 |
 | Documents at 0.1 | 13 |
+
+---
+
+## 0.3
+
+`2026/12/04`
+
+API reference refreshed for commit `b240197` (merge of PR #3, `feature/core`), a singleton registry cleanup fix.
+
+### Updated
+
+- `Package/Com/Team-Pawouch/Framework/Runtime/Core/Singleton.md` — 0.1 → 0.2; non-generic `Singleton` removed, disposal paths now unregister through `Class<TSingleton>.Deconstruct`.
+
+### Coverage
+
+| Item | Count |
+| --- | --- |
+| Source files documented | 15 |
+| Lines of C# covered | 488 |
+| Documents at 0.2 | 3 |
+| Documents at 0.1 | 12 |
